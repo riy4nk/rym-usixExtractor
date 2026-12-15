@@ -9,6 +9,20 @@ This repository is derived from [BlazifyExtractor](https://github.com/rajendra71
 - `extractor`: media extraction and metadata.
 - `timeago-parser`: localized relative-time parsing.
 
+## Use from Gradle
+
+Add JitPack and the published artifact:
+
+```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    implementation("com.github.riy4nk:rym-usixExtractor:v1.0.0")
+}
+```
+
 ## Build
 
 Requires JDK 11 or newer.
