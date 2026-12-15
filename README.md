@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.riy4nk:rym-usixExtractor:v1.0.0")
+    implementation("com.github.riy4nk.rym-usixExtractor:extractor:v1.0.0")
 }
 ```
 
