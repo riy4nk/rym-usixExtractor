@@ -10,6 +10,12 @@ checkstyle {
     toolVersion checkstyleVersion
 }
 
+// Wire-generated protobuf sources are machine-generated and must not be linted
+// against the hand-written source style rules.
+tasks.named('checkstyleMain') {
+    exclude '**/generated/source/wire/**'
+}
+
 wire {
     java {
     }
