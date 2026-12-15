@@ -1,0 +1,59 @@
+name: Import upstream extractor
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-upstream-extractor
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[upstream-import]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Import upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch main https://github.com/rajendra7169/BlazifyExtractor.git /tmp/upstream
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-upstream.yml' /tmp/upstream/ ./
+          cat > README.md <<'EOF'
+          # rym-usixExtractor
+
+          Extractor engine used by [rym-usix](https://github.com/riy4nk/rym-usix).
+
+          This repository is derived from [BlazifyExtractor](https://github.com/rajendra7169/BlazifyExtractor) by Rajendra Pandey and upstream contributors. The upstream implementation, notices, and GPL-3.0 license are retained. Changes here do not claim ownership of the original work.
+
+          ## Modules
+
+          - `extractor`: media extraction and metadata.
+          - `timeago-parser`: localized relative-time parsing.
+
+          ## Build
+
+          Requires JDK 11 or newer.
+
+          ```bash
+          ./gradlew build
+          ```
+
+          ## License
+
+          GNU General Public License v3.0. See [LICENSE](LICENSE).
+          EOF
+          git config user.name "Riyank Azis"
+          git config user.email "aryaagusti30@gmail.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "[upstream-import] Import BlazifyExtractor source with rym-usix identity"
+            git push origin HEAD:main
+          fi
