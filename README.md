@@ -1,36 +1,52 @@
-# rym-usixExtractor
+# RYM Usix Extractor
 
-Extractor engine used by [rym-usix](https://github.com/riy4nk/rym-usix).
-
-This repository is derived from [BlazifyExtractor](https://github.com/rajendra7169/BlazifyExtractor) by Rajendra Pandey and upstream contributors. The upstream implementation, notices, and GPL-3.0 license are retained. Changes here do not claim ownership of the original work.
+A Java-based media extraction library that powers [RYM Usix](https://github.com/riy4nk/rym-usix). It provides the extraction components and supporting utilities used by the app.
 
 ## Modules
 
-- `extractor`: media extraction and metadata.
-- `timeago-parser`: localized relative-time parsing.
+| Module | Description |
+| --- | --- |
+| `extractor` | Media extraction, stream information, and metadata handling. |
+| `timeago-parser` | Parsing localized relative-time strings. |
 
-## Use from Gradle
+## Add as a Gradle dependency
 
-Add JitPack and the published artifact:
+Add JitPack to your repositories:
 
 ```kotlin
 repositories {
     maven("https://jitpack.io")
 }
+```
 
+Then add the extractor module:
+
+```kotlin
 dependencies {
     implementation("com.github.riy4nk.rym-usixExtractor:extractor:v1.0.0")
 }
 ```
 
-## Build
+Use a published tag that is available on JitPack.
 
-Requires JDK 11 or newer.
+## Build from source
+
+**Requirements:** JDK 11 or newer.
+
+Clone the repository and run:
 
 ```bash
+git clone https://github.com/riy4nk/rym-usixExtractor.git
+cd rym-usixExtractor
 ./gradlew build
 ```
 
-## License
+On Windows, use `gradlew.bat build`.
 
-GNU General Public License v3.0. See [LICENSE](LICENSE).
+## Relationship to RYM Usix
+
+This repository contains the extractor library used by the RYM Usix Android application. The app repository is available at [riy4nk/rym-usix](https://github.com/riy4nk/rym-usix).
+
+## License and notices
+
+Licensed under the GNU General Public License v3.0 (GPL-3.0). See [LICENSE](LICENSE) for the full license text. Copyright notices and required attributions for upstream open-source components remain applicable.
